@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Registrar Salida - Metafiance{% endblock %}
+
+{% block main_class %}container-main{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header text-center">
+                <h3>Registrar Salida</h3>
+            </div>
+            <div class="card-body">
+                <p class="text-center"><strong>Meta:</strong> {{ meta.nombre }}</p>
+                <form method="POST" action="{{ url_for('usuario_registrar_salida', meta_id=meta.id) }}">
+                    <div class="mb-3">
+                        <label for="monto" class="form-label">Monto de Salida</label>
+                        <input type="number" step="0.01" class="form-control" id="monto" name="monto" min="0" required>
+                    </div>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('usuario_meta_detalle', meta_id=meta.id) }}" class="btn btn-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
